@@ -77,8 +77,9 @@ the job asks for.
 
 Other demo results: Omar Raza tops React Frontend Developer (55.0),
 Usman Tariq tops DevOps Engineer (65.1), Hina Yousuf tops Digital
-Marketing Executive (65.6). For Data Analyst the order is Bilal Ahmed
-(42.0), Ayesha Khan (41.7), Sara Malik (39.8).
+Marketing Executive (70.6). For Data Analyst the order is Sara Malik
+(44.8), Bilal Ahmed (42.0), Ayesha Khan (41.7) — Sara matches three of
+the five required skills, the most of the three.
 
 ## Quick start
 
@@ -111,7 +112,7 @@ production.
 | `python manage.py check` | Check the project for configuration problems |
 | `python manage.py makemigrations` | Create migrations after a model change |
 | `python manage.py migrate` | Apply migrations to the database |
-| `python manage.py test` | Run the full test suite (131 tests) |
+| `python manage.py test` | Run the full test suite (133 tests) |
 | `python manage.py runserver` | Start the dev server at http://127.0.0.1:8000/ |
 | `python manage.py seed_demo` | Reset and load the fictional demo data (5 companies, 8 jobs, 6 candidates, 14 applications) |
 | `python manage.py rescore_all` | Recompute every application's match score with the current scorer |
@@ -173,4 +174,4 @@ First release. A complete Django job board with CV matching:
   standalone.
 - Demo data: 5 fictional companies, 8 jobs, 6 candidates,
   14 applications, and demo accounts (dev only).
-- 131 tests passing.
+- 133 tests passing.

@@ -74,6 +74,13 @@ class ExtractDegreeTests(SimpleTestCase):
     def test_bachelors_is_found(self):
         self.assertEqual(extract_degree_level("BS Computer Science, 2019."), "Bachelor's")
 
+    def test_bba_counts_as_a_bachelors(self):
+        # Regression: "BBA" used to come back as "" because the pattern
+        # list only had "BA" as a whole word, and "BA" does not match
+        # inside "BBA". BBA is a standard Pakistani degree.
+        self.assertEqual(extract_degree_level("BBA, 2023."), "Bachelor's")
+        self.assertEqual(extract_degree_level("BBA Marketing, 2022."), "Bachelor's")
+
     def test_highest_degree_wins(self):
         self.assertEqual(
             extract_degree_level("BS Computer Science. MS Data Science, 2023."),

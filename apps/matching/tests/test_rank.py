@@ -72,6 +72,13 @@ class RankingTests(TestCase):
         Application.objects.filter(job=job).delete()
         self.assertEqual(rank_applications(job), [])
 
+    def test_every_demo_candidate_has_a_degree_level(self):
+        # Regression: BBA CVs used to extract no degree at all, which
+        # cost those candidates 5 education points on every job.
+        for name in ("Ayesha Khan", "Bilal Ahmed", "Sara Malik", "Omar Raza", "Hina Yousuf", "Usman Tariq"):
+            candidate = Candidate.objects.get(full_name=name)
+            self.assertEqual(candidate.degree_level, "Bachelor's", name)
+
 
 class RecommendationTests(TestCase):
     @classmethod
