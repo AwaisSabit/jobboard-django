@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Create a company — JobBoard{% endblock %}
+{% block content %}
+  <h1>Create a company</h1>
+  <p>Your company is what job seekers see on every posting. You can post jobs for it right after creating it.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="button" type="submit">Create company</button>
+  </form>
+{% endblock %}

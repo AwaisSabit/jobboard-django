@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Browse jobs — JobBoard{% endblock %}
+{% block content %}
+  <h1>Browse jobs</h1>
+
+  <form method="get" class="filters">
+    <div>
+      <label for="id_q">Search</label>
+      <input type="text" id="id_q" name="q" value="{{ filters.q }}" placeholder="Title, skill, company…">
+    </div>
+    <div>
+      <label for="id_location">Location</label>
+      <input type="text" id="id_location" name="location" value="{{ filters.location }}" list="locations" placeholder="Lahore, Remote…">
+      <datalist id="locations">
+        {% for loc in locations %}<option value="{{ loc }}">{% endfor %}
+      </datalist>
+    </div>
+    <div>
+      <label for="id_job_type">Job type</label>
+      <select id="id_job_type" name="job_type">
+        <option value="">Any type</option>
+        {% for value, label in job_types %}
+          <option value="{{ value }}" {% if filters.job_type == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="id_salary_min">Minimum salary (PKR)</label>
+      <input type="number" id="id_salary_min" name="salary_min" value="{{ filters.salary_min }}" min="0" step="1000">
+    </div>
+    <div>
+      <label for="id_sort">Sort by</label>
+      <select id="id_sort" name="sort">
+        <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>Newest first</option>
+        <option value="salary" {% if filters.sort == "salary" %}selected{% endif %}>Highest salary</option>
+        <option value="salary_asc" {% if filters.sort == "salary_asc" %}selected{% endif %}>Lowest salary</option>
+      </select>
+    </div>
+    <div>
+      <button class="button" type="submit">Filter</button>
+      <a href="{% url 'jobs:list' %}">Clear</a>
+    </div>
+  </form>
+
+  {% if jobs %}
+    <p>{{ page_obj.paginator.count }} open job{{ page_obj.paginator.count|pluralize }}.</p>
+    <ul class="job-list">
+      {% for job in jobs %}
+        <li class="job-card">
+          <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3>
+          <p class="meta">{{ job.company.name }} · {{ job.location }} · {{ job.get_job_type_display }}</p>
+          {% if job.salary_display %}<p class="meta">{{ job.salary_display }} / month</p>{% endif %}
+          <p>{{ job.description|truncatewords:30 }}</p>
+          {% for skill in job.required_skills %}<span class="tag">{{ skill }}</span>{% endfor %}
+          <p class="meta">Posted {{ job.created_at|date:"j M Y" }}{% if job.deadline %} · closes {{ job.deadline|date:"j M Y" }}{% endif %}</p>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">← Previous</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">Next →</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No open jobs match those filters. <a href="{% url 'jobs:list' %}">Clear the filters</a> or check back later.</p>
+  {% endif %}
+{% endblock %}

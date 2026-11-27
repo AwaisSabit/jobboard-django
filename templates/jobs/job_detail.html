@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} at {{ job.company.name }} — JobBoard{% endblock %}
+{% block content %}
+  <p><a href="{% url 'jobs:list' %}">← All jobs</a></p>
+  <h1>{{ job.title }}</h1>
+  <p class="meta">
+    {{ job.company.name }} · {{ job.location }} · {{ job.get_job_type_display }}
+    · <span class="badge {{ job.status }}">{{ job.get_status_display }}</span>
+  </p>
+  {% if job.salary_display %}<p><strong>{{ job.salary_display }}</strong> / month</p>{% endif %}
+  {% if job.min_experience_years %}<p class="meta">Minimum experience: {{ job.min_experience_years }} year{{ job.min_experience_years|pluralize }}</p>{% endif %}
+  {% if job.min_education %}<p class="meta">Minimum education: {{ job.min_education }}</p>{% endif %}
+  {% if job.deadline %}<p class="meta">Applications close {{ job.deadline|date:"j M Y" }}</p>{% endif %}
+
+  <h2>About the job</h2>
+  <p>{{ job.description|linebreaks }}</p>
+
+  {% if job.required_skills %}
+    <h2>Required skills</h2>
+    <p>
+      {% for skill in job.required_skills %}<span class="tag">{{ skill }}</span>{% endfor %}
+    </p>
+  {% endif %}
+
+  <h2>About {{ job.company.name }}</h2>
+  <p>{{ job.company.description|linebreaks }}</p>
+  <p class="meta">{{ job.company.location }}{% if job.company.website %} · <a href="{{ job.company.website }}">{{ job.company.website }}</a>{% endif %}</p>
+
+  <p class="meta">{{ application_count }} application{{ application_count|pluralize }} so far. Posted {{ job.created_at|date:"j M Y" }}.</p>
+
+  {% if job.is_open %}
+    {% if has_applied %}
+      <p><span class="badge open">You have already applied for this job.</span> <a href="{% url 'applications:candidate-dashboard' %}">See your applications</a></p>
+    {% else %}
+      <p><a class="button" href="{% url 'applications:apply' job.pk %}">Apply for this job</a></p>
+    {% endif %}
+  {% else %}
+    <p><span class="badge closed">This job is closed to applications.</span></p>
+  {% endif %}
+
+  {% if is_owner %}
+    <hr>
+    <p>
+      <a class="button secondary" href="{% url 'jobs:edit' job.pk %}">Edit this job</a>
+      <a class="button secondary" href="{% url 'applications:employer-dashboard' %}">Employer dashboard</a>
+    </p>
+    {% if job.status == "open" %}
+      <form method="post" action="{% url 'jobs:close' job.pk %}">
+        {% csrf_token %}
+        <button class="button danger" type="submit">Close this job</button>
+      </form>
+    {% endif %}
+  {% endif %}
+{% endblock %}
