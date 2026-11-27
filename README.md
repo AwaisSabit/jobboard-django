@@ -151,3 +151,26 @@ static/css/style.css    hand-written styles, no frameworks, no CDN
   server.
 - **Demo data is fictional.** Every company, job and candidate in
   `seed_demo` is invented — no real people or companies.
+
+## Release notes — Version 1.0.0
+
+First release. A complete Django job board with CV matching:
+
+- Companies and job postings with salary range, minimum experience
+  and education, and deadlines; required skills extracted from the
+  description on save.
+- Job browsing with keyword search, location, job type and salary
+  filters, sorting and pagination (10 per page).
+- Applications by pasted CV text or uploaded `.txt`, `.pdf` or
+  `.docx` file, scored 0–100 the moment they arrive (text similarity
+  40, skill match 35, experience fit 15, education fit 10).
+- Ranked applicants per job on the employer dashboard; recommended
+  jobs on the candidate dashboard; application pipeline
+  applied → shortlisted → interview → hired / rejected, with email
+  notifications on status changes.
+- Vendored matching engine from CVMatch: the same 71-skill list, the
+  same extraction, the same TF-IDF approach — JobBoard runs
+  standalone.
+- Demo data: 5 fictional companies, 8 jobs, 6 candidates,
+  14 applications, and demo accounts (dev only).
+- 131 tests passing.
