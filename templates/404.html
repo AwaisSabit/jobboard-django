@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page not found — JobBoard{% endblock %}
+{% block content %}
+  <h1>That page does not exist (404)</h1>
+  <p>The job or page you asked for is not here — it may have been closed or the link may be wrong.</p>
+  <p><a class="button" href="{% url 'jobs:list' %}">Browse open jobs</a></p>
+{% endblock %}
