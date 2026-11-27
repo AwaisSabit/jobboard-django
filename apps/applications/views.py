@@ -1,7 +1,7 @@
 """JobBoard applications app views: apply, dashboards and status changes."""
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.generic import TemplateView
 
@@ -58,9 +58,12 @@ def apply_for_job(request, job_pk):
             data = form.cleaned_data
             candidate = _get_or_update_candidate(request, data)
             try:
-                application = Application.objects.create(
-                    job=job, candidate=candidate, cover_note=data.get("cover_note", "")
-                )
+                # The inner atomic block keeps the outer transaction
+                # usable when the unique constraint fires.
+                with transaction.atomic():
+                    application = Application.objects.create(
+                        job=job, candidate=candidate, cover_note=data.get("cover_note", "")
+                    )
             except IntegrityError:
                 messages.info(request, "You have already applied for this job.")
                 return redirect("applications:candidate-dashboard")
@@ -87,7 +90,7 @@ def apply_for_job(request, job_pk):
                     "headline": candidate.headline,
                     "cv_text": candidate.cv_text,
                 }
-        elif request.user.email:
+        elif getattr(request.user, "email", ""):
             initial["email"] = request.user.email
         form = ApplyForm(initial=initial)
     return render(request, "applications/apply_form.html", {"form": form, "job": job})
