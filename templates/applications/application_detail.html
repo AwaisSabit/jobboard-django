@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ application.candidate.full_name }} — {{ application.job.title }} — JobBoard{% endblock %}
+{% block content %}
+  <p><a href="{% url 'applications:employer-dashboard' %}">← Employer dashboard</a></p>
+  <h1>{{ application.candidate.full_name }}</h1>
+  <p class="meta">Applied for <a href="{{ application.job.get_absolute_url }}">{{ application.job.title }}</a> at {{ application.job.company.name }} on {{ application.applied_at|date:"j M Y" }} · Status: <strong>{{ application.get_status_display }}</strong></p>
+
+  <section class="card">
+    <h2>Match score: <span class="score {% if application.match_score >= 60 %}good{% elif application.match_score >= 40 %}fair{% else %}weak{% endif %}">{{ application.match_score }}/100</span></h2>
+    <table>
+      <thead><tr><th>Part</th><th>Points</th><th>Value</th></tr></thead>
+      <tbody>
+        {% for name, part in application.breakdown.items %}
+          {% if name != "total" %}
+            <tr><td>{{ name|capfirst }}</td><td>{{ part.points }} of {{ part.max_points }}</td><td>{{ part.value }}</td></tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+    <p>
+      <strong>Matched skills:</strong>
+      {% for skill in application.matched_skills %}<span class="tag">{{ skill }}</span>{% empty %}none{% endfor %}
+    </p>
+    <p>
+      <strong>Missing skills:</strong>
+      {% for skill in application.missing_skills %}<span class="tag missing">{{ skill }}</span>{% empty %}none{% endfor %}
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Candidate</h2>
+    <p class="meta">{{ application.candidate.email }}{% if application.candidate.phone %} · {{ application.candidate.phone }}{% endif %}{% if application.candidate.headline %} · {{ application.candidate.headline }}{% endif %}</p>
+    {% if application.candidate.skills %}
+      <p>{% for skill in application.candidate.skills %}<span class="tag">{{ skill }}</span>{% endfor %}</p>
+    {% endif %}
+    {% if application.candidate.years_experience %}<p class="meta">Experience: {{ application.candidate.years_experience }} years</p>{% endif %}
+    {% if application.candidate.degree_level %}<p class="meta">Education: {{ application.candidate.degree_level }}</p>{% endif %}
+    {% if application.cover_note %}
+      <h3>Cover note</h3>
+      <p>{{ application.cover_note|linebreaks }}</p>
+    {% endif %}
+    <h3>CV</h3>
+    <p>{{ application.candidate.cv_text|linebreaks }}</p>
+    {% if application.candidate.cv_file %}
+      <p><a href="{{ application.candidate.cv_file.url }}">Download the uploaded CV file</a></p>
+    {% endif %}
+  </section>
+
+  {% if is_owner %}
+    <section class="card">
+      <h2>Change status</h2>
+      <form method="post" action="{% url 'applications:change-status' application.pk %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Update status</button>
+      </form>
+      <p class="meta">The candidate is emailed when the status changes.</p>
+    </section>
+  {% endif %}
+{% endblock %}

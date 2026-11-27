@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My applications — JobBoard{% endblock %}
+{% block content %}
+  <h1>My applications</h1>
+  {% if candidate %}
+    <p class="meta">{{ candidate.full_name }} · {{ candidate.email }}{% if candidate.headline %} · {{ candidate.headline }}{% endif %}</p>
+    {% if candidate.skills %}
+      <p>
+        {% for skill in candidate.skills %}<span class="tag">{{ skill }}</span>{% endfor %}
+      </p>
+    {% endif %}
+
+    <h2>Applications</h2>
+    {% if applications %}
+      <table>
+        <thead>
+          <tr><th>Job</th><th>Company</th><th>Score</th><th>Status</th><th>Applied</th></tr>
+        </thead>
+        <tbody>
+          {% for application in applications %}
+            <tr>
+              <td><a href="{{ application.job.get_absolute_url }}">{{ application.job.title }}</a></td>
+              <td>{{ application.job.company.name }}</td>
+              <td><span class="score {% if application.match_score >= 60 %}good{% elif application.match_score >= 40 %}fair{% else %}weak{% endif %}">{{ application.match_score }}/100</span></td>
+              <td>{{ application.get_status_display }}</td>
+              <td>{{ application.applied_at|date:"j M Y" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>You have not applied for a job yet. <a href="{% url 'jobs:list' %}">Browse open jobs</a>.</p>
+    {% endif %}
+
+    <h2>Recommended for you</h2>
+    {% if recommendations %}
+      <ul class="job-list">
+        {% for job, result in recommendations %}
+          <li class="job-card">
+            <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3>
+            <p class="meta">{{ job.company.name }} · {{ job.location }} · {{ job.get_job_type_display }}</p>
+            <p><span class="score {% if result.score >= 60 %}good{% elif result.score >= 40 %}fair{% else %}weak{% endif %}">{{ result.score }}/100</span> — {{ result.label }}</p>
+            <p class="meta">Matched: {% for skill in result.matched_skills %}{{ skill }}{% if not forloop.last %}, {% endif %}{% empty %}none{% endfor %}{% if result.missing_skills %} · Missing: {% for skill in result.missing_skills %}{{ skill }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No recommendations right now — check back when new jobs are posted.</p>
+    {% endif %}
+  {% else %}
+    <p>No candidate profile yet. <a href="{% url 'jobs:list' %}">Browse open jobs</a> and apply — your profile is created from your first application.</p>
+  {% endif %}
+{% endblock %}

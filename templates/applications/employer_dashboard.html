@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Employer dashboard — JobBoard{% endblock %}
+{% block content %}
+  <h1>Employer dashboard</h1>
+  <p class="meta">{{ job_count }} job{{ job_count|pluralize }} posted · {{ total_applications }} application{{ total_applications|pluralize }} in total.</p>
+  <p><a class="button" href="{% url 'jobs:create' %}">Post a job</a></p>
+
+  {% if ranked_jobs %}
+    {% for entry in ranked_jobs %}
+      <section class="card">
+        <h2><a href="{{ entry.job.get_absolute_url }}">{{ entry.job.title }}</a></h2>
+        <p class="meta">{{ entry.job.company.name }} · {{ entry.job.location }} · <span class="badge {{ entry.job.status }}">{{ entry.job.get_status_display }}</span> · {{ entry.count }} application{{ entry.count|pluralize }}</p>
+        {% if entry.applications %}
+          <table>
+            <thead>
+              <tr><th>Candidate</th><th>Score</th><th>Status</th><th>Applied</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for application in entry.applications %}
+                <tr>
+                  <td>{{ application.candidate.full_name }}</td>
+                  <td><span class="score {% if application.match_score >= 60 %}good{% elif application.match_score >= 40 %}fair{% else %}weak{% endif %}">{{ application.match_score }}/100</span></td>
+                  <td>{{ application.get_status_display }}</td>
+                  <td>{{ application.applied_at|date:"j M Y" }}</td>
+                  <td><a href="{% url 'applications:application-detail' application.pk %}">Review</a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% if entry.count > 10 %}<p class="meta">Showing the top 10 of {{ entry.count }} applicants.</p>{% endif %}
+        {% else %}
+          <p>No applications yet.</p>
+        {% endif %}
+      </section>
+    {% endfor %}
+  {% else %}
+    <p>You have not posted a job yet. <a href="{% url 'jobs:create' %}">Post your first job</a> — applicants will be ranked here automatically.</p>
+  {% endif %}
+{% endblock %}
