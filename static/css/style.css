@@ -1,0 +1,65 @@
+/* JobBoard — plain hand-written styles, no frameworks, no CDN. */
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0; color: #1f2937; background: #f8fafc; line-height: 1.55;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: #1d4ed8; }
+.site-header { background: #111827; color: #f9fafb; padding: 12px 0; }
+.site-header .wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.brand { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.site-header nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.site-header nav a { color: #d1d5db; text-decoration: none; }
+.site-header nav a:hover { color: #fff; }
+.site-header .user { color: #9ca3af; font-size: 0.9rem; }
+main.wrap { padding: 24px 16px 48px; }
+.site-footer { border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 0.9rem; padding: 16px 0 32px; }
+h1 { font-size: 1.8rem; margin: 0 0 12px; }
+h2 { font-size: 1.35rem; margin: 28px 0 10px; }
+h3 { margin: 0 0 4px; }
+.hero { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; margin-bottom: 8px; }
+.button {
+  display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none;
+  padding: 8px 16px; border-radius: 6px; border: 1px solid #1d4ed8; cursor: pointer;
+  font-size: 1rem;
+}
+.button.secondary { background: #fff; color: #1d4ed8; }
+.button.danger { background: #b91c1c; border-color: #b91c1c; }
+.job-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.job-card, .card {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px;
+}
+.meta { color: #6b7280; font-size: 0.9rem; margin: 4px 0; }
+.score { font-weight: 700; font-size: 1.25rem; }
+.score.good { color: #15803d; }
+.score.fair { color: #b45309; }
+.score.weak { color: #b91c1c; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }
+th { background: #f3f4f6; }
+form label { display: block; font-weight: 600; margin: 12px 0 4px; }
+form input[type=text], form input[type=email], form input[type=number],
+form input[type=date], form input[type=password], form input[type=url],
+form select, form textarea {
+  width: 100%; max-width: 560px; padding: 8px; border: 1px solid #d1d5db;
+  border-radius: 6px; font: inherit;
+}
+form textarea { min-height: 140px; }
+form .helptext { color: #6b7280; font-size: 0.85rem; display: block; }
+.errorlist { color: #b91c1c; list-style: none; padding: 0; margin: 4px 0; }
+.messages { list-style: none; padding: 0; }
+.messages li { padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; background: #dbeafe; }
+.messages li.success { background: #dcfce7; }
+.messages li.error { background: #fee2e2; }
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
+.filters label { margin: 0; }
+.pagination { margin-top: 20px; display: flex; gap: 12px; align-items: center; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: #e5e7eb; font-size: 0.85rem;
+}
+.badge.open { background: #dcfce7; }
+.badge.closed { background: #fee2e2; }
+.tag { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 4px; padding: 2px 8px; margin: 0 4px 4px 0; font-size: 0.85rem; }
+.tag.missing { background: #fee2e2; color: #991b1b; }

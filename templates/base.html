@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}JobBoard{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{% url 'home' %}">JobBoard</a>
+      <nav>
+        <a href="{% url 'jobs:list' %}">Browse jobs</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'applications:candidate-dashboard' %}">My applications</a>
+          <a href="{% url 'applications:employer-dashboard' %}">Employer dashboard</a>
+          <a href="{% url 'jobs:create' %}">Post a job</a>
+          <span class="user">Signed in as {{ user.username }}</span>
+          <a href="{% url 'logout' %}">Log out</a>
+        {% else %}
+          <a href="{% url 'login' %}">Log in</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>JobBoard — a Django job board with CV matching. Built as part of a 30-day portfolio challenge, Nov–Dec 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>

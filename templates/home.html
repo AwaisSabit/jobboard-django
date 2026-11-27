@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}JobBoard — find work, hire people{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>Find work. Hire people.</h1>
+    <p>JobBoard lists open jobs and scores every application against the
+    job with TF-IDF matching, so employers see the strongest candidates
+    first and candidates see the jobs that fit them best.</p>
+    <p>
+      <a class="button" href="{% url 'jobs:list' %}">Browse {{ open_count }} open job{{ open_count|pluralize }}</a>
+      {% if user.is_authenticated %}
+        <a class="button secondary" href="{% url 'jobs:create' %}">Post a job</a>
+      {% else %}
+        <a class="button secondary" href="{% url 'login' %}">Log in to post a job</a>
+      {% endif %}
+    </p>
+  </section>
+
+  <section>
+    <h2>Latest open jobs</h2>
+    {% if open_jobs %}
+      <ul class="job-list">
+        {% for job in open_jobs %}
+          <li class="job-card">
+            <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3>
+            <p class="meta">{{ job.company.name }} · {{ job.location }} · {{ job.get_job_type_display }}</p>
+            <p>{{ job.description|truncatewords:30 }}</p>
+            <p class="meta">Posted {{ job.created_at|date:"j M Y" }}{% if job.deadline %} · closes {{ job.deadline|date:"j M Y" }}{% endif %}</p>
+          </li>
+        {% endfor %}
+      </ul>
+      <p><a href="{% url 'jobs:list' %}">See all open jobs →</a></p>
+    {% else %}
+      <p>No open jobs yet. {% if user.is_authenticated %}<a href="{% url 'jobs:create' %}">Post the first one.</a>{% endif %}</p>
+    {% endif %}
+  </section>
+{% endblock %}
